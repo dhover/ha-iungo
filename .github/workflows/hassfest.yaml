@@ -2,10 +2,14 @@ name: Validate with hassfest
 
 on:
   push:
+    branches:
+      - main
   pull_request:
-  #schedule:
-  #  - cron: "0 0 * * *"
-
+    branches:
+      - main
+  schedule:
+    - cron: "0 0 * * *"
+permissions: read-all
 jobs:
   validate:
     runs-on: "ubuntu-latest"
