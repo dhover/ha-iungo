@@ -11,7 +11,6 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity import DeviceInfo, EntityCategory
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from homeassistant.helpers.typing import UNDEFINED
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from . import _hub_configuration_url
@@ -167,13 +166,12 @@ class IungoSensor(CoordinatorEntity, SensorEntity):
     @property
     def device_info(self):
         """Return device information for this sensor."""
-        via_device_id = self._hub_device_id or UNDEFINED
         device_info = DeviceInfo(
             identifiers={(DOMAIN, self._object_id)},
             name=self._object_name,
             manufacturer="Iungo",
             model=self._object_type,
-            via_device_id=via_device_id
+            **({"via_device_id": self._hub_device_id} if self._hub_device_id else {}),
         )
         return device_info
 

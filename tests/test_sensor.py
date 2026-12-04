@@ -33,6 +33,22 @@ def test_sensor_preserves_value_and_hub_device():
     assert sensor.device_info["via_device_id"] == "hub-device-id"
 
 
+def test_sensor_omits_via_device_when_hub_is_missing(monkeypatch):
+    monkeypatch.setattr("custom_components.iungo.sensor.DeviceInfo", dict)
+    sensor = IungoSensor(
+        coordinator({}),
+        "meter_power",
+        "Power",
+        "W",
+        "meter",
+        "Meter",
+        "energy",
+        "power",
+    )
+
+    assert "via_device_id" not in sensor.device_info
+
+
 def test_breakout_energy_sensor_calculates_kwh():
     sensor = IungoBreakoutEnergySensor(
         coordinator({"object_values": {"breakout": {
