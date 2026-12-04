@@ -1,11 +1,11 @@
 {
   "domain": "iungo",
   "name": "Iungo",
-  "codeowners": [
-    "@dhover"
-  ],
   "categories": [
     "energy.meters_monitoring"
+  ],
+  "codeowners": [
+    "@dhover"
   ],
   "config_flow": true,
   "dependencies": [],
@@ -13,5 +13,5 @@
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/dhover/ha-iungo/issues",
   "requirements": [],
-  "version": "1.6.4"
+  "version": "1.6.5"
 }
